@@ -10,6 +10,7 @@ public class BitManipulation {
     }
     public static int GetIthBit(int n, int i){
         int bitmask=1<<i;
+
         if((n & bitmask)==0){
             return 0;
 
