@@ -1,9 +1,13 @@
 package test;
+
 import java.util.Scanner;
+
 
 public class BankAccount {
     String accountHolder;
+
     String accountNumber;
+
     double balance;
 
     BankAccount(String accHolder, String accNo, double bal) {
@@ -22,6 +26,7 @@ public class BankAccount {
     }
 
     public void withdraw(double amount) {
+
         if (amount > 0 && amount <= balance) {
             balance -= amount;
             System.out.println("Withdrawn: " + balance);
