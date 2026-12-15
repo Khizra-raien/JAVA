@@ -19,6 +19,8 @@ public class BitManipulation {
             return 1;
         }
     }
+
+
     public static int SethithBit(int n, int i){
         int bitmask=1<<i;
         return n | bitmask;
