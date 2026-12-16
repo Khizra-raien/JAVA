@@ -1,0 +1,46 @@
+class Solution {
+    public static int[] divide(int[] arr , int si, int ei){
+        if(si>=ei){
+            return arr;
+        }
+        int mid=si+(ei-si)/2;
+        divide(arr,si,mid);//left
+        divide(arr,mid+1,ei);//right
+
+        return conquer(arr,si,mid,ei);
+
+    }
+
+    public static int[] conquer(int[] arr, int si, int mid , int ei){
+        int[] merge=new int[ei-si+1];
+        int i=si;
+        int j=mid+1;
+        int k=0;
+        while(i<=mid && j<=ei){
+            if(arr[i]<arr[j]){
+                merge[k]=arr[i];
+                k++; i++;
+            }
+            else{
+                merge[k]=arr[j];
+                k++; j++;
+            }
+        }
+        while(i<=mid){
+            merge[k]=arr[i];
+                k++; i++;
+        }
+        while(j<=ei){
+            merge[k]=arr[j];
+                k++; j++;
+        }
+        for(k=0, i=si;k<merge.length;k++,i++){
+            arr[i]=merge[k];
+        }
+        return arr;
+        
+    }
+    public int[] sortArray(int[] nums) {
+        return divide(nums,0,nums.length-1);
+    }
+}
