@@ -10,9 +10,11 @@ public class ArrayAssigment {
     //         }
     //     }
     //     return false;
+
     // }
 //Q3
 //buy and sell stock
+
 
 //Q4 trapped water 
 // public static int trappedWater(int height[]){
