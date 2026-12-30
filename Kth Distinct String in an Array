@@ -1,0 +1,25 @@
+class Solution {
+    public String kthDistinct(String[] arr, int k) {
+        int n=arr.length;
+        String[] newstr=new String[n];
+        int p=0;
+        int countDistinct=0;
+         
+        for(int i=0;i<n;i++){
+            String str=arr[i];
+           int count=0;
+            for(int j=0;j<n ;j++){
+                if(str.equals(arr[j])){
+                    count++;
+                }
+            }
+            if(count==1){
+                countDistinct++;
+                if (countDistinct == k) {
+                    return str;
+                }
+            }
+        }
+        return "";
+    }
+}
